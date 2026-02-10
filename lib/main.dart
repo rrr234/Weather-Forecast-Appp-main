@@ -4,8 +4,11 @@ import 'package:flutter/services.dart';
 import 'auth_screen.dart';
 import 'home_screen.dart';
 import 'auth_service.dart';
+import 'notification_service.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationService().initNotifications();
   runApp(const MyApp());
 }
 
@@ -35,9 +38,6 @@ class _MyAppState extends State<MyApp> {
       _isCheckingAuth = false;
     });
   }
-
-  void _setThemeMode(ThemeMode mode) => setState(() => _themeMode = mode);
-  void _setSeedColor(Color color) => setState(() => _seedColor = color);
 
   @override
   Widget build(BuildContext context) {
